@@ -1,0 +1,1045 @@
+@layer reset, base, components;
+
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/pt-sans-cyrillic-400-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/pt-sans-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/pt-sans-cyrillic-700-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/pt-sans-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/oswald-cyrillic-700-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/oswald-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote) {
+    margin-block: 0;
+  }
+
+  :where(img, video, iframe) {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  :where(input, button, textarea, select) {
+    font: inherit;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    --color-bg: #FFFFFF;
+    --color-text: #14161E;
+    --color-accent: #3832FF;
+    --color-surface: #F1E9FF;
+    --color-note: #DF50FF;
+    --color-footer-bg: #14161E;
+    --color-footer-text: #F3F5FE;
+
+    --font-base: "PT Sans", Arial, sans-serif;
+    --font-display: "Oswald", "PT Sans", Arial, sans-serif;
+
+    --text-base: 1rem;
+    --text-md: calc(var(--text-base) * 1.25);
+    --text-lg: calc(var(--text-md) * 1.25);
+    --text-xl: calc(var(--text-lg) * 1.25);
+
+    --leading-text: 1.55;
+    --leading-tight: 1.15;
+
+    --measure: 68ch;
+
+    --space-3xs: 0.25rem;
+    --space-2xs: 0.5rem;
+    --space-xs: 0.75rem;
+    --space-s: 1rem;
+    --space-m: 1.5rem;
+    --space-l: 2.5rem;
+    --space-xl: 4rem;
+
+    --page-measure: 64rem;
+    --page-gutter: var(--space-m);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #14161E;
+      --color-text: #F3F5FE;
+      --color-accent: #A9BCFF;
+      --color-surface: #1E2233;
+      --color-note: #FFB4A9;
+      --color-footer-bg: #0B0C12;
+      --color-footer-text: #F3F5FE;
+    }
+  }
+
+  body {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    font-family: var(--font-base);
+    font-size: var(--text-base);
+    line-height: var(--leading-text);
+  }
+
+  main {
+    max-inline-size: var(--page-measure);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+    padding-block: var(--space-l);
+  }
+
+  :where(header, footer) {
+    padding-inline: var(--page-gutter);
+    padding-block: var(--space-m);
+  }
+
+  :where(main, main section) > * + * {
+    margin-block-start: var(--space-s);
+  }
+
+  main > section + section {
+    margin-block-start: var(--space-xl);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-2xs);
+  }
+
+  :where(h1, h2) {
+    font-family: var(--font-display);
+  }
+
+  :where(h1, h2, h3) {
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-xl);
+  }
+
+  h2 {
+    font-size: var(--text-lg);
+  }
+
+  h3 {
+    font-size: var(--text-md);
+  }
+
+  p {
+    max-inline-size: var(--measure);
+  }
+
+  :where(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+
+  figcaption {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  footer {
+    font-size: 0.875em;
+  }
+}
+
+@layer components {
+  h1 {
+    color: var(--color-accent);
+  }
+
+  main a {
+    color: var(--color-accent);
+  }
+
+  header {
+    background-image: linear-gradient(to bottom, var(--color-surface), var(--color-bg));
+  }
+
+  .lead {
+    padding-block: var(--space-s);
+    padding-inline: var(--space-m);
+    border-inline-start: var(--space-3xs) solid var(--color-accent);
+    background-color: var(--color-surface);
+  }
+
+  .note {
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s);
+    color: var(--color-note);
+    background-color: color-mix(in oklab, var(--color-note) 8%, transparent);
+  }
+
+  footer {
+    color: var(--color-footer-text);
+    background-color: var(--color-footer-bg);
+  }
+
+  footer a {
+    color: currentColor;
+  }
+}
+
+@layer base {
+
+  main section {
+    display: flow-root;
+  }
+}
+
+@layer components {
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .menu__list {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  .menu__item {
+    display: inline-block;
+  }
+
+  .menu__link {
+    display: inline-block;
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-xs);
+  }
+
+
+  .sidenote {
+    float: inline-end;
+    inline-size: 18rem;
+    max-inline-size: 45%;
+    margin-inline-start: var(--space-m);
+    margin-block-end: var(--space-s);
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s);
+    border-inline-start: var(--space-3xs) solid var(--color-accent);
+    background-color: var(--color-surface);
+    font-size: 0.875em;
+  }
+}
+
+@layer base {
+  :root {
+    --radius-s: 0.375rem;
+    --radius-m: 0.75rem;
+    --radius-l: 1.5rem;
+
+    --shadow-color: #14161E;
+
+    --shadow-s: 0 1px 2px color-mix(in oklab, var(--shadow-color) 14%, transparent);
+    --shadow-m: 0 2px 4px color-mix(in oklab, var(--shadow-color) 10%, transparent),
+                0 8px 24px color-mix(in oklab, var(--shadow-color) 14%, transparent);
+    --shadow-l: 0 4px 8px color-mix(in oklab, var(--shadow-color) 10%, transparent),
+                0 16px 40px color-mix(in oklab, var(--shadow-color) 18%, transparent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --shadow-color: #000000;
+      --shadow-s: 0 1px 2px color-mix(in oklab, var(--shadow-color) 40%, transparent);
+      --shadow-m: 0 2px 4px color-mix(in oklab, var(--shadow-color) 32%, transparent),
+                  0 8px 24px color-mix(in oklab, var(--shadow-color) 44%, transparent);
+      --shadow-l: 0 4px 8px color-mix(in oklab, var(--shadow-color) 32%, transparent),
+                  0 16px 40px color-mix(in oklab, var(--shadow-color) 52%, transparent);
+    }
+  }
+}
+
+@layer components {
+
+  :where(figure, video, iframe) {
+    border-radius: var(--radius-m);
+  }
+
+  figure {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    overflow: clip;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-m);
+  }
+
+  figcaption {
+    padding-block-end: var(--space-2xs);
+    padding-inline: var(--space-s);
+  }
+
+  header {
+    box-shadow: var(--shadow-s);
+  }
+
+  .lead {
+    border-radius: var(--radius-s);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    main img {
+      filter: brightness(0.85) saturate(0.9);
+    }
+  }
+}
+
+@layer components {
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+  }
+
+
+  .menu__list {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+
+  .menu__item {
+    display: flex;
+  }
+
+  .menu__link {
+    display: flex;
+    align-items: center;
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    align-items: start;
+  }
+
+  figcaption {
+    align-self: stretch;
+    margin-block-start: 0;
+  }
+}
+
+@layer components {
+
+  main ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    padding-inline-start: 0;
+    list-style-position: inside;
+  }
+
+  main ol > li {
+    flex: 1 1 14rem;
+
+    min-inline-size: 0;
+
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-s);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+  }
+}
+#faq {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-m) var(--space-s);
+  }
+ #faq h2 {
+    grid-column: 1 / -1;
+  }
+  body {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100dvb;
+}
+
+header {grid-area: header;}
+main {grid-area: main; }
+
+@layer base {
+
+  body {
+    display: grid;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvb;
+  }
+
+  header { grid-area: header; }
+  main { grid-area: main; }
+  footer { grid-area: footer; }
+
+  main {
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--page-gutter), 1fr)
+      [content-start] minmax(0, var(--page-measure)) [content-end]
+      minmax(var(--page-gutter), 1fr) [full-end];
+    max-inline-size: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+
+  main > * {
+    grid-column: content;
+  }
+}
+
+@layer components {
+
+  #signup {
+    grid-column: full;
+    padding-block: var(--space-l);
+    padding-inline: var(--page-gutter);
+    background-color: var(--color-surface);
+  }
+}
+
+@layer components {
+
+  figure {
+    position: relative;
+  }
+
+  figcaption {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s);
+    color: var(--color-footer-text);
+    background-color: color-mix(in oklab, var(--shadow-color) 72%, transparent);
+  }
+
+  thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-xs);
+    background-color: var(--color-bg);
+    text-align: start;
+  }
+
+  .to-top {
+    position: fixed;
+    inset-block-end: var(--space-s);
+    inset-inline-end: var(--space-s);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding-inline: var(--space-s);
+    border-radius: var(--radius-l);
+    color: var(--color-bg);
+    background-color: var(--color-accent);
+    box-shadow: var(--shadow-m);
+    text-decoration: none;
+  }
+
+  :root {
+    scroll-padding-block-start: var(--space-l);
+  }
+}
+
+@layer components {
+  header {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-xs);
+  }
+
+  @media (width >= 48rem) {
+    header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-m);
+    }
+  }
+}
+
+@layer base {
+  @media (width >= 48rem) {
+    :root {
+      --page-gutter: var(--space-l);
+    }
+  }
+}
+
+@layer components {
+  @media print {
+    .to-top {
+      display: none;
+    }
+
+    header {
+      background-image: none;
+      box-shadow: none;
+    }
+
+    main {
+      padding-block: 0;
+    }
+  }
+}
+
+@layer components {
+ 
+  #faq details {
+    container: card / inline-size;
+  }
+
+
+  #faq summary {
+    font-size: var(--text-base);
+  }
+
+  @container card (width >= 22rem) {
+    #faq summary {
+      font-size: var(--text-md);
+    }
+
+    #faq details p {
+      max-inline-size: 60ch;
+    }
+  }
+
+
+  #signup form {
+    container: signup / inline-size;
+  }
+
+  #signup form p {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  @container signup (width >= 30rem) {
+
+    #signup form p {
+      grid-template-columns: 30cqi 1fr;
+      align-items: center;
+      gap: var(--space-s);
+    }
+  }
+}
+
+@layer base {
+
+  h1 {
+    font-size: clamp(var(--text-lg), 1.25rem + 0.75vi, var(--text-xl));
+  }
+
+  main > section + section {
+    margin-block-start: clamp(var(--space-l), 1rem + 3vi, var(--space-xl));
+  }
+}
+
+@layer components {
+  figure {
+    inline-size: min(100%, 24rem);
+  }
+
+  iframe {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+picture {
+  display: block;}
+  
+picture img {
+display: block;}
+
+@layer components {
+  picture {
+    display: block;
+  }
+
+  picture img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: var(--radius-m);
+  }
+
+  @media (width >= 40rem) {
+    picture img {
+      aspect-ratio: 16 / 9;
+    }
+  }
+}
+
+@layer base {
+  :root {
+
+    --field-bg: #FFFFFF;
+    --field-border: #6B7080;
+    --field-invalid: #8A1C1C;
+    --field-placeholder: #5B6072;
+
+    --field-size: 2.75rem;
+
+
+    --ring-width: 2px;
+    --ring-offset: 2px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --field-bg: #0E1018;
+      --field-border: #8A90A6;
+      --field-invalid: #FFB4A9;
+      --field-placeholder: #A2A8BF;
+    }
+  }
+
+
+  :root {
+    accent-color: var(--color-accent);
+    caret-color: var(--color-accent);
+  }
+}
+
+@layer components {
+
+  #signup form :is(input:not([type="radio"], [type="checkbox"]), select, textarea) {
+    inline-size: 100%;
+    min-block-size: var(--field-size);
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-s);
+    color: var(--color-text);
+    background-color: var(--field-bg);
+  }
+
+  #signup form textarea {
+    resize: vertical;
+    min-block-size: 6rem;
+  }
+
+
+  #signup form ::placeholder {
+    color: var(--field-placeholder);
+    opacity: 1;
+  }
+
+  #signup form :is(input, select, textarea):hover:not(:disabled) {
+    border-color: var(--color-text);
+  }
+
+  #signup form :is(input, select, textarea, button):focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+
+  #signup form :user-invalid {
+    border-color: var(--field-invalid);
+    border-width: 2px;
+  }
+
+  #signup form :disabled {
+    color: color-mix(in oklab, var(--color-text) 55%, transparent);
+    background-color: color-mix(in oklab, var(--color-text) 8%, transparent);
+    cursor: not-allowed;
+  }
+
+  #signup form :is(input, textarea):read-only:not(:disabled) {
+    background-color: color-mix(in oklab, var(--color-text) 4%, transparent);
+  }
+
+  #signup form button {
+    min-block-size: var(--field-size);
+    padding-inline: var(--space-m);
+    border: 1px solid transparent;
+    border-radius: var(--radius-s);
+    color: var(--color-bg);
+    background-color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  #signup form button:hover {
+    background-color: color-mix(in oklab, var(--color-accent) 85%, var(--color-text));
+  }
+}
+
+@layer base {
+  :root {
+    --control-size: 1.25em;
+    --control-mark: 0.6em;
+  }
+}
+
+@layer components {
+  #signup form fieldset {
+    display: grid;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding-block: var(--space-2xs) var(--space-xs);
+    padding-inline: var(--space-s);
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-s);
+  }
+
+  #signup form legend {
+    padding-inline: var(--space-2xs);
+  }
+
+  #signup form p:has(input[type="checkbox"]) {
+    display: flex;
+  }
+
+
+  #signup form label:has(input:is([type="checkbox"], [type="radio"])) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: var(--field-size);
+    cursor: pointer;
+  }
+
+
+  #signup form input:is([type="checkbox"], [type="radio"]) {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: var(--control-size);
+    block-size: var(--control-size);
+    margin: 0;
+    padding: 2px;
+    border: 2px solid var(--field-border);
+    border-radius: var(--radius-s);
+    background-color: var(--field-bg);
+  }
+
+
+  #signup form input[type="radio"] {
+    border-radius: 50%;
+  }
+
+  #signup form input:is([type="checkbox"], [type="radio"])::before {
+    content: "";
+    inline-size: var(--control-mark);
+    block-size: var(--control-mark);
+    background-color: var(--color-bg);
+    scale: 0;
+  }
+
+  #signup form input[type="checkbox"]:not([role="switch"])::before {
+    clip-path: polygon(14% 44%, 0 60%, 40% 100%, 100% 18%, 86% 4%, 38% 70%);
+  }
+
+  #signup form input[type="radio"]::before {
+    border-radius: 50%;
+  }
+
+  #signup form input:is([type="checkbox"], [type="radio"]):checked {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+  }
+
+  #signup form input:is([type="checkbox"], [type="radio"]):checked::before {
+    scale: 1;
+  }
+
+
+  #signup form input[type="checkbox"]:indeterminate {
+    border-color: var(--color-accent);
+  }
+
+  #signup form input:is([type="checkbox"], [type="radio"]):focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+
+  #signup form input:is([type="checkbox"], [type="radio"]):disabled {
+    border-color: color-mix(in oklab, var(--field-border) 45%, transparent);
+    cursor: not-allowed;
+  }
+
+  #signup form input[type="checkbox"][role="switch"] {
+    inline-size: calc(var(--control-size) * 2);
+    border-radius: var(--control-size);
+    place-content: center start;
+  }
+
+  #signup form input[type="checkbox"][role="switch"]::before {
+    inline-size: calc(var(--control-size) - 8px);
+    block-size: calc(var(--control-size) - 8px);
+    border-radius: 50%;
+    clip-path: none;
+    background-color: var(--field-border);
+    scale: 1;
+  }
+
+
+  #signup form input[type="checkbox"][role="switch"]:checked {
+    place-content: center end;
+  }
+
+  #signup form input[type="checkbox"][role="switch"]:checked::before {
+    background-color: var(--color-bg);
+  }
+
+
+  #signup form label:has(input:checked) {
+    font-weight: 700;
+  }
+
+  @media (forced-colors: active) {
+    #signup form input:is([type="checkbox"], [type="radio"]) {
+      appearance: auto;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --accent-hover: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
+    --accent-active: color-mix(in oklab, var(--color-accent) 64%, var(--color-text));
+    --state-surface: color-mix(in oklab, var(--color-accent) 12%, transparent);
+    --state-off: color-mix(in oklab, var(--color-text) 45%, transparent);
+  }
+}
+
+@layer components {
+  .menu__link {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+
+  #signup form p:focus-within label {
+    color: var(--color-accent);
+  }
+
+
+  @media (hover: hover) {
+    .menu__link:hover,
+    main a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .to-top:hover {
+      background-color: var(--accent-hover);
+    }
+
+    summary:hover {
+      color: var(--color-accent);
+    }
+  }
+
+
+  .menu__link:active,
+  main a:active {
+    color: var(--accent-active);
+  }
+
+  .to-top:active {
+    background-color: var(--accent-active);
+  }
+
+  #signup form button:active {
+    background-color: var(--accent-active);
+  }
+
+  main a:visited {
+    color: color-mix(in oklab, var(--color-accent) 55%, var(--color-text));
+  }
+
+  .menu__link[aria-current="page"] {
+    color: var(--color-text);
+    background-color: var(--state-surface);
+    border-radius: var(--radius-s);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+
+  main :target {
+    outline: var(--ring-width) dashed var(--color-accent);
+    outline-offset: var(--space-2xs);
+  }
+
+  #signup form button[aria-disabled="true"] {
+    color: var(--state-off);
+    border-color: var(--state-off);
+    background-color: transparent;
+    cursor: not-allowed;
+  }
+
+
+  @media (hover: hover) {
+    #signup form button[aria-disabled="true"]:hover {
+      background-color: transparent;
+    }
+  }
+
+  #signup form button[aria-disabled="true"]:active {
+    background-color: transparent;
+  }
+
+
+  #signup form [aria-busy="true"] {
+    cursor: progress;
+  }
+}
+
+@layer base {
+  :root {
+  
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  :where(a, button, summary) {
+    transition: color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out),
+                text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+
+  #signup form :is(input, select, textarea) {
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out);
+  }
+
+  #signup form input:is([type="checkbox"], [type="radio"])::before {
+    transition: scale var(--dur-fast) var(--ease-out);
+  }
+
+  #signup form input[type="checkbox"][role="switch"]::before {
+    translate: 0;
+    transition: translate var(--dur-base) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out);
+  }
+
+  #signup form input[type="checkbox"][role="switch"]:checked {
+    place-content: center start;
+  }
+
+  #signup form input[type="checkbox"][role="switch"]:checked::before {
+    translate: var(--control-size);
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+
+  details[open] > :not(summary) {
+    animation: reveal var(--dur-base) var(--ease-out);
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  :root {
+    scroll-behavior: auto;
+  }
+}
