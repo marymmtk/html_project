@@ -3,24 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Главная</title>
+    <title>Shinenovell</title>
+    <link href = "style.css" rel = "stylesheet">
     <meta name="description" content="Инди-игра «Проклятие подобных» от Shinenovell. Главная героиня по имени Мия приходит в себя в незнакомом, мрачном и пугающем месте. Она полностью потеряла память и не понимает, как здесь оказалась. Осмотревшись, она замечает другую девушку, которая явно кого-то ищет. Перед игроком встает выбор: довериться незнакомке и обратиться к ней или попытаться разобраться в происходящем кошмаре в одиночку.">
     <link rel="icon" href="https://i.ibb.co/B5T3gH4J/unnamed.webp" type="image/webp">
-    <meta name="theme-color" content="#990000">
+    <meta name="theme-color" content="#1A40E7">
     <meta property="og:title" content="Shinenovell">
     <meta property="og:description" content="Сайт о shinenovell. Дебютной выпущенной игрой стал мистический текстовый квест «Проклятие подобных», доступный на Android (Google Play). Также в разработке находятся другие проекты, такие как «Безумное миротворчество» и «Рай».">
     <meta property="og:image" content="https://i.ibb.co/3YjTb41Z/sh.jpg">
   </head>
   <body>
     <header>
-      <a href="#content">Перейти к содержанию</a>
-      <h1 style="color: #660fe1;">Shinenovell</h1>
-      <nav aria-label="Основная навигация">
-        <ul>
-          <li><a href="index.html" aria-current="page">Главная</a></li>
-          <li><a href="contact.html">Обратная связь</a></li>
-          <li><a href="#section-1">О shinenovell</a></li>
-          <li><a href="#section-main">Об игре</a></li>
+      <h1>Shinenovell</h1>
+      <nav class="menu" aria-label="Разделы страницы">
+        <ul class="menu__list">
+          <li class="menu__item"><a class="menu__link menu__link--current" href="https://t.me/shinenovell" aria-current="page">Перейти в Telegram</a></li>
+          <li class="menu__item"><a class="menu__link" href="https://play.google.com/store/apps/details?id=com.shinenovell.proklyatiyepodobnykh">Скачать игру</a></li>
         </ul>
       </nav>
     </header>
@@ -28,29 +26,35 @@
     <main id="content">
       <section>
         <h2 id="section-1">О shinenovell</h2>
-        <p style="color: #190d2a; background-color: rgb(222, 181, 255);">Разработчик инди-игр.</p>
+        <p class="lead">Разработчик инди-игр.</p>
         <h3>Первая игра уже доступна для скачивания в Google Play.</h3>
-        <p>Текстовый квест в жанрах триллер, мистика.</p>
+        <p class="note">Текстовый квест в жанрах триллер, мистика.</p>
       </section>
       <section>
         <h2 id="section-main">Проклятие подобных</h2>
         <p>Помогите героине выжить и вернуться домой.</p>
-        <p>В игре присутствуют 1 хорошая, 1 нейтральная, 3 секретных и <strong style="color: darkred;">27 плохих концовок.</strong></p>
+        <p>В игре присутствуют 1 хорошая, 1 нейтральная, 3 секретных <strong>и 27 плохих концовок.</strong></p>
         <p>Игру можно пройти офлайн и <em>полностью</em> бесплатно.</p>
-        <p>Мия: <q>Что случилось? Где я?</q>.</p>
+        <p>Мия: <q>Вдруг я замечаю человека, который, кажется, кого-то ищет.</q>.</p>
         <blockquote>
-          <p style="color: rgb(139, 0, 0);">Что вы сделаете?</p>
+          <p>→ Позвать на помощь.</p>
+          <p>→ Не звать.</p>
         </blockquote>
-        <p>Пример концовок:</p>
+        <p>Что выберешь <em>ты?</em></p>
+        <p>Список концовок</p>
         <ul>
-          <li>Плохие
+          <li>Плохие</li>
+          <li>Хорошая
             <ul>
-              <li>Утрата</li>
-              <li>Марионетка</li>
+              <li>Hapy ever after</li>
             </ul>
           </li>
-          <li>Хорошая</li>
-          <li>Нейтральная</li>
+          <li>Нейтральная
+            <ul>
+              <li>Вот и всё</li>
+            </ul>
+          </li>
+          <li>Секретные</li>
         </ul>
         <p>Герои:</p>
         <ol>
@@ -60,44 +64,38 @@
         </ol>
         <p>Google Play: <a href="https://play.google.com/store/apps/details?id=com.shinenovell.proklyatiyepodobnykh" target="_blank" rel="noopener noreferrer">Проклятие подобных (откроется в новой вкладке)</a>.</p>
         <figure>
-          <img src="https://i.ibb.co/B5T3gH4J/unnamed.webp" width="400" height="400" alt="Иконка игры «Проклятие подобных»">
+          <img src="https://i.ibb.co/B5T3gH4J/unnamed.webp" width="400" height="400" alt="Иконка игры">
           <figcaption>Иконка игры</figcaption>
         </figure>
-        <figure>
-          <img src="https://i.ibb.co/99YQkbrf/PP.jpg" width="1106" height="540" loading="lazy" alt="Обложка игры «Проклятие подобных»">
-          <figcaption>Обложка игры «Проклятие подобных»</figcaption>
-        </figure>
+        <picture>
+          <source media="(min-width: 40rem)"
+                  type="image/jpg"
+                  srcset="https://i.ibb.co/99YQkbrf/PP.jpg 960w"
+                  sizes="(min-width: 64rem) 64rem, calc(100vw - 3rem)"
+                  width="1440" height="810">
+          <source media="(min-width: 40rem)"
+                  srcset="https://i.ibb.co/99YQkbrf/PP.jpg 480w,
+                          https://i.ibb.co/99YQkbrf/PP.jpg 960w,
+                          https://i.ibb.co/99YQkbrf/PP.jpg 1440w"
+                  sizes="(min-width: 64rem) 64rem, calc(100vw - 3rem)"
+                  width="1440" height="810">
+          <img src="https://i.ibb.co/99YQkbrf/PP.jpg"
+               width="800" height="800"
+               loading="lazy" decoding="async"
+               alt="Обложка игры «Проклятие подобных»">
+        </picture>
         <video width="640" height="360" poster="https://i.ibb.co/99YQkbrf/PP.jpg" controls>
-          <source src="https://github.com/marymmtk/html_project/raw/refs/heads/main/pp.mp4" type="video/mp4">
-          <p>Видео не воспроизводится. <a href="https://github.com/marymmtk/html_project/raw/refs/heads/main/pp.mp4">Скачать видео, MP4, 95 КБ</a></p>
+          <source src="https://github.com/marymmtk/html_project/raw/refs/heads/main/pp.mp4" type="video/webm">
+          <source src="assets/media/lingua.mp4" type="video/mp4">
+          <track src="assets/media/lingua.ru.vtt" kind="subtitles" srclang="ru" label="Русский" default>
+          <track src="assets/media/lingua.en.vtt" kind="subtitles" srclang="en" label="English">
+          <p>Видео не воспроизводится. <a href="https://github.com/marymmtk/html_project/raw/refs/heads/main/pp.mp4">Скачать видео, MP4, 130 КБ</a></p>
         </video>
         <audio src="https://github.com/marymmtk/html_project/raw/refs/heads/main/ogonek.ogg" controls>
-          Звуковой фрагмент не воспроизводится. <a href="https://github.com/marymmtk/html_project/raw/refs/heads/main/ogonek.ogg">Скачать звук, OGG</a>
+          Звуковой фрагмент не воспроизводится. <a href="https://github.com/marymmtk/html_project/raw/refs/heads/main/ogonek.ogg">Скачать звук, MP3</a>
         </audio>
-        <iframe src="https://marymmtk.github.io/html_project/schedule.html" title="Ивенты" width="600" height="260" loading="lazy" sandbox></iframe>
+        <iframe src="https://marymmtk.github.io/html_project/schedule.html" title="Расписание ивентов" width="600" height="260" loading="lazy" sandbox></iframe>
         <p><a href="https://marymmtk.github.io/html_project/schedule.html">Расписание ивентов на отдельной странице</a></p>
-        <table>
-          <caption>Расписание ивентов</caption>
-          <thead>
-            <tr>
-              <th scope="col">День</th>
-              <th scope="col">Время</th>
-              <th scope="col">Ивент</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Вторник</th>
-              <td>15:00–16:30</td>
-              <td>Загадки</td>
-            </tr>
-            <tr>
-              <th scope="row">Четверг</th>
-              <td>18:00–19:00</td>
-              <td>Высокая сложность</td>
-            </tr>
-          </tbody>
-        </table>
       </section>
       <section id="faq">
         <h2>Частые вопросы</h2>
@@ -114,22 +112,84 @@
           <p>В разработке, следите за ними в телеграм-канале.</p>
         </details>
       </section>
-      <section id="signup-link">
+      <section id="signup">
         <h2>Есть вопрос?</h2>
-        <p><a href="contact.html">Перейти к форме обратной связи</a></p>
+        <form action="https://example.org/signup" method="post">
+          <p>
+            <label for="name">Имя (обязательное поле)</label>
+            <input type="text" id="name" name="name" autocomplete="name" required minlength="2">
+          </p>
+          <p>
+            <label for="email">Электронная почта (обязательное поле)</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </p>
+          <p>
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel"
+                   pattern="\+996[0-9]{9}" title="Знак + и 10 цифр без пробелов, например +996990123456" placeholder="+996 990 123 456">
+          </p>
+          <p>
+            <label for="date">Дата обращения</label>
+            <input type="date" id="date" name="date" min="2026-10-01" max="2026-12-25">
+          </p>
+          <p>
+            <label for="format">Формат вопроса</label>
+            <select id="format" name="format">
+              <option value="offline">Ошибка</option>
+              <option value="online">Инструкция</option>
+              <option value="record">Другое</option>
+            </select>
+          </p>
+          <p>
+            <label for="topic">Вид вопроса</label>
+            <input type="text" id="topic" name="topic" list="topics">
+            <datalist id="topics">
+              <option value="Не работает кнопка"></option>
+              <option value="Ошибка в тексте"></option>
+              <option value="Как сделать..."></option>
+            </datalist>
+          </p>
+          <fieldset>
+            <legend>Проблема...</legend>
+            <label><input type="radio" name="time" value="morning" checked> Мешает прохождению</label>
+            <label><input type="radio" name="time" value="evening"> Не мешает прохождению</label>
+          </fieldset>
+          <p>
+            <label for="message">Вопрос, не больше 500 знаков</label>
+            <textarea id="message" name="message" rows="4" maxlength="500"></textarea>
+          </p>
+          <p>
+            <label>
+              <input type="checkbox" name="consent" value="yes" required>
+              Согласен на обработку персональных данных
+            </label>
+          </p>
+          <p>
+            <label>
+              <input type="checkbox" name="remind" value="yes" role="switch" checked>
+              Подписка на email-рассылку
+            </label>
+          </p>
+          <button type="submit">Отправить</button>
+          <p>
+            <button type="reset" aria-disabled="true">Очистить форму</button>
+          </p>
+        </form>
       </section>
       <section id="languages">
-        <h2>Языки и источники</h2>
+        <h2>Краткий обзор</h2>
         <p>Название игры – <span lang="en">The curse of such</span>.</p>
-        <p>В разработке - <span translate="no">Безумное миротворчество,</span> Рай, Тусклый рассвет.</p>
         <p>Дата релиза – <time datetime="2023-09-11T18:30">11 сентября 2023 года</time>.</p>
-        <p>Ссылка: <a href="https://t.me/shinenovell">Телеграм-канал</a></p>
+        <aside class="sidenote">
+          <p>Ознакомьтесь с нашими проектами.</p>
+        </aside>
+        <p>Об игре: <a href="#section-main" hreflang="en" lang="en">прочитать</a></p>
       </section>
     </main>
 
     <footer>
-      <p><a href="contact.html">Обратная связь</a></p>
       <p><span aria-hidden="true">✉</span> Связаться с разработчиком: <a href="mailto:shinenovell@gmail.com">shinenovell@gmail.com</a></p>
     </footer>
+    <a class="to-top" href="#content">Наверх</a>
   </body>
 </html>
