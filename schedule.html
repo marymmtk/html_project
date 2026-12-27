@@ -4,22 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Расписание</title>
+    <link rel="stylesheet" href="style.css">
     <meta name="description" content="Расписание игровых ивентов Shinenovell: время проведения загадок во вторник и испытаний высокой сложности в четверг.">
 </head>
 <body>
 
     <header>
         <h1>Расписание ивентов</h1>
-        <nav aria-label="Основная навигация">
-            <ul>
-                <li><a href="index.html">Главная</a></li>
+        <nav class="schedule-nav" aria-label="Основная навигация">
+            <ul class="schedule-nav__list">
+                <li class="schedule-nav__item"><a class="schedule-nav__link" href="index.html">Главная</a></li>
             </ul>
         </nav>
     </header>
 
     <main id="content">
-        <table>
-            <caption>Расписание игровых ивентов</caption>
+        <table class="schedule-table">
+            <caption class="schedule-table__caption">Расписание игровых ивентов</caption>
             <thead>
                 <tr>
                     <th scope="col">День</th>
@@ -41,6 +42,10 @@
             </tbody>
         </table>
     </main>
+
+    <footer>
+        <p><a href="index.html">Вернуться</a></p>
+    </footer>
 
 </body>
 </html>
